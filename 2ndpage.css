@@ -1,0 +1,67 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+}
+
+.header {
+    background: #004c99;
+    color: white;
+    padding: 15px;
+    position: relative;
+}
+
+.header h2 {
+    text-align: center;
+    margin: 0;
+}
+
+.history {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: white;
+    text-decoration: none;
+}
+
+.main {
+    display: flex;
+    padding: 20px;
+}
+
+.left, .right {
+    width: 50%;
+    padding: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    margin-bottom: 10px;
+}
+
+.urgent li {
+    background: #fff3cd;
+    margin-bottom: 5px;
+    padding: 6px;
+}
+
+.tasks li {
+    padding: 8px;
+    margin-bottom: 5px;
+    list-style: none;
+}
+
+.completed {
+    background-color: #ccffcc;  /* Light Green */
+}
+
+.pending {
+    background-color: #ffcccc;  /* Light Red */
+}

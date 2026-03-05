@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New Registration</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<script>
+
+// Text validation (Name, City, Hobby)
+function validateText(id, fieldName) {
+    let element = document.getElementById(id);
+    let value = element.value.trim();
+    let pattern = /^[A-Za-z ]+$/;
+
+    if (value !== "" && !pattern.test(value)) {
+        alert(fieldName + " should contain only alphabets and spaces");
+        element.focus();
+    }
+}
+
+function validateMobile() {
+    let element = document.getElementById("mobile");
+    let value = element.value;
+    let pattern = /^[6-9][0-9]{9}$/;
+
+    if (value !== "" && !pattern.test(value)) {
+        alert("Enter valid 10-digit mobile number starting from 6-9");
+        element.focus();
+    }
+}
+
+function validateEmail() {
+    let element = document.getElementById("email");
+    let value = element.value;
+    let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (value !== "" && !pattern.test(value)) {
+        alert("Enter valid email address");
+        element.focus();
+    }
+}
+
+function validateDOB() {
+    let element = document.getElementById("dob");
+    let dob = element.value;
+
+    if (dob === "") return;
+
+    let birthDate = new Date(dob);
+    let today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    let m = today.getMonth() - birthDate.getMonth();
+
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    if (age < 18 || age > 60) {
+        alert("Age must be between 18 and 60 years");
+        element.focus();
+    }
+}
+
+function validateAddress() {
+    let element = document.getElementById("address");
+    let address = element.value;
+
+    if (address.split("\n").length > 4) {
+        alert("Address should not exceed 4 lines");
+        element.focus();
+    }
+}
+
+function validatePassword() {
+    let element = document.getElementById("password");
+    let value = element.value;
+    let pattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&]).{8,}$/;
+
+    if (value !== "" && !pattern.test(value)) {
+        alert("Password must have 8+ characters with alphabet, number and special character");
+        element.focus();
+    }
+}
+
+function validateConfirmPassword() {
+    let password = document.getElementById("password").value;
+    let element = document.getElementById("confirm");
+
+    if (element.value !== password) {
+        alert("Passwords do not match");
+        element.focus();
+    }
+}
+
+function validateRegister() {
+
+    if (!document.querySelector('input[name="gender"]:checked')) {
+        alert("Please select gender");
+        return false;
+    }
+
+    alert("Registration successful!");
+    return true;
+}
+
+function togglePassword() {
+    let field = document.getElementById("password");
+
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+</script>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+<div class="row justify-content-center">
+<div class="col-md-6">
+
+<div class="card shadow">
+<div class="card-header text-center">
+<h3>Task Manager</h3>
+<p>New Registration</p>
+</div>
+
+<div class="card-body">
+
+<form action="1stpage.html" method="post" onsubmit="return validateRegister();">
+
+<div class="mb-3">
+<label>Full Name</label>
+<input type="text" id="name" class="form-control"
+onblur="validateText('name','Name')" required>
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="email" id="email" class="form-control"
+onblur="validateEmail()" required>
+</div>
+
+<!-- City -->
+<div class="mb-3">
+<label>City</label>
+<input type="text" id="city" class="form-control"
+onblur="validateText('city','City')" required>
+</div>
+
+<!-- Address -->
+<div class="mb-3">
+<label>Address</label>
+<textarea id="address" class="form-control" rows="4"
+onblur="validateAddress()"></textarea>
+</div>
+
+<!-- Hobby -->
+<div class="mb-3">
+<label>Hobby</label>
+<input type="text" id="hobby" class="form-control"
+onblur="validateText('hobby','Hobby')" required>
+</div>
+
+<div class="mb-3">
+<label>Mobile Number</label>
+<input type="text" id="mobile" class="form-control" maxlength="10"
+onblur="validateMobile()" required>
+</div>
+
+<div class="mb-3">
+<label>Gender</label><br>
+<input type="radio" name="gender"> Male
+<input type="radio" name="gender" class="ms-3"> Female
+</div>
+
+<div class="mb-3">
+<label>Date of Birth</label>
+<input type="date" id="dob" class="form-control"
+onblur="validateDOB()" required>
+</div>
+
+<div class="mb-3">
+<label>Password</label>
+<div class="input-group">
+<input type="password" id="password" class="form-control"
+onblur="validatePassword()" required>
+<button type="button" class="btn btn-outline-secondary"
+onclick="togglePassword()">Show</button>
+</div>
+</div>
+
+<div class="mb-3">
+<label>Confirm Password</label>
+<input type="password" id="confirm" class="form-control"
+onblur="validateConfirmPassword()" required>
+</div>
+
+<button type="submit" class="btn btn-success w-100">Submit</button>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>
+

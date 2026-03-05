@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="2ndpage.css">
+
+    <script>
+        function validateTask() {
+
+            let task = document.getElementById("task").value.trim();
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+
+            // Task validation
+            if (task === "") {
+                alert("Please enter a task");
+                return false;
+            }
+
+            // Date validation
+            if (date === "") {
+                alert("Please select a date");
+                return false;
+            }
+
+            let today = new Date().toISOString().split("T")[0];
+
+            if (date < today) {
+                alert("Date cannot be in the past");
+                return false;
+            }
+
+            // Time validation
+            if (time === "") {
+                alert("Please select valid time");
+                return false;
+            }
+
+            alert("Task added successfully!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<div class="header">
+    <h2>Task Manager Dashboard</h2>
+    <a href="history.html" class="history">History</a>
+</div>
+
+<div class="main">
+
+    <!-- Left Section -->
+    <div class="left">
+        <h3>Add New Task</h3>
+
+        <label>Task</label>
+        <textarea id="task" placeholder="Write your task here..."></textarea>
+
+        <label>Valid Time</label>
+        <input type="time" id="time">
+
+        <label>Valid Date</label>
+        <input type="date" id="date">
+
+        <button onclick="validateTask()" style="padding:8px; width:100%; background:#004c99; color:white; border:none; cursor:pointer;">
+            Add Task
+        </button>
+
+        <h3>Top 5 Nearest Uncompleted Tasks</h3>
+        <ul class="urgent">
+            <li>Submit Assignment - 10:00 AM</li>
+            <li>Project Meeting - 12:00 PM</li>
+            <li>Pay Bills - 3:00 PM</li>
+            <li>Buy Medicine - 6:00 PM</li>
+            <li>Call Client - 8:00 PM</li>
+        </ul>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+        <h3>All Tasks</h3>
+
+        <ul class="tasks">
+            <li class="completed">Complete Lab Work</li>
+            <li class="completed">Send Email</li>
+            <li class="pending">Prepare Report</li>
+            <li class="pending">Team Meeting</li>
+            <li class="completed">Morning Exercise</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
